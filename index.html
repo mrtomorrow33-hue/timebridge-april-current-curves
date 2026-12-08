@@ -2100,11 +2100,41 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;/div&gt;
   &lt;section&gt;
     &lt;h3&gt;南充荆溪 i₃&lt;/h3&gt;
+    &lt;div class=&quot;current-metrics text-small tabular-nums&quot; data-score-site=&quot;0&quot; aria-label=&quot;南充荆溪 i₃全测试集误差&quot;&gt;
+      &lt;span class=&quot;text-muted&quot;&gt;全测试集 · 6,639 点&lt;/span&gt;
+      &lt;span class=&quot;current-score&quot; data-score-method=&quot;XGBoost&quot;&gt;
+        &lt;span class=&quot;current-key xgb&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span&gt;XGBoost&lt;/span&gt;
+        &lt;span&gt;MAE &lt;strong data-mae&gt;644.84&lt;/strong&gt;&lt;/span&gt;
+        &lt;span&gt;RMSE &lt;strong data-rmse&gt;1,421.43&lt;/strong&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class=&quot;current-score&quot; data-score-method=&quot;MSLE-TimeBridge&quot;&gt;
+        &lt;span class=&quot;current-key msle&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span&gt;MSLE-TimeBridge&lt;/span&gt;
+        &lt;span&gt;MAE &lt;strong data-mae&gt;799.30&lt;/strong&gt;&lt;/span&gt;
+        &lt;span&gt;RMSE &lt;strong data-rmse&gt;1,899.93&lt;/strong&gt;&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/div&gt;
     &lt;canvas data-site=&quot;0&quot; role=&quot;img&quot; aria-label=&quot;南充荆溪 i₃，2026 年 4 月实测与预测电流曲线，纵轴为原尺度电流&quot;&gt;&lt;/canvas&gt;
     &lt;output data-readout=&quot;0&quot; class=&quot;text-small tabular-nums&quot;&gt;&lt;/output&gt;
   &lt;/section&gt;
   &lt;section&gt;
     &lt;h3&gt;绵阳南塔 i₄&lt;/h3&gt;
+    &lt;div class=&quot;current-metrics text-small tabular-nums&quot; data-score-site=&quot;1&quot; aria-label=&quot;绵阳南塔 i₄全测试集误差&quot;&gt;
+      &lt;span class=&quot;text-muted&quot;&gt;全测试集 · 6,673 点&lt;/span&gt;
+      &lt;span class=&quot;current-score&quot; data-score-method=&quot;XGBoost&quot;&gt;
+        &lt;span class=&quot;current-key xgb&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span&gt;XGBoost&lt;/span&gt;
+        &lt;span&gt;MAE &lt;strong data-mae&gt;80.11&lt;/strong&gt;&lt;/span&gt;
+        &lt;span&gt;RMSE &lt;strong data-rmse&gt;204.00&lt;/strong&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class=&quot;current-score&quot; data-score-method=&quot;MSLE-TimeBridge&quot;&gt;
+        &lt;span class=&quot;current-key msle&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span&gt;MSLE-TimeBridge&lt;/span&gt;
+        &lt;span&gt;MAE &lt;strong data-mae&gt;341.61&lt;/strong&gt;&lt;/span&gt;
+        &lt;span&gt;RMSE &lt;strong data-rmse&gt;1,096.11&lt;/strong&gt;&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/div&gt;
     &lt;canvas data-site=&quot;1&quot; role=&quot;img&quot; aria-label=&quot;绵阳南塔 i₄，2026 年 4 月实测与预测电流曲线，纵轴为原尺度电流&quot;&gt;&lt;/canvas&gt;
     &lt;output data-readout=&quot;1&quot; class=&quot;text-small tabular-nums&quot;&gt;&lt;/output&gt;
   &lt;/section&gt;
@@ -2120,6 +2150,26 @@ html&gt;body{padding:0}&lt;/style&gt;
   #april-current-curves .measured { color: var(--viz-series-1, var(--foreground)); }
   #april-current-curves .xgb { color: var(--viz-series-2, var(--blue)); border-top-style: dashed; }
   #april-current-curves .msle { color: var(--viz-series-3, var(--orange)); }
+  #april-current-curves .current-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .18em 1.15em;
+    margin-block-start: .18em;
+  }
+  #april-current-curves .current-score {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15em .48em;
+  }
+  #april-current-curves .current-score &gt; span {
+    white-space: nowrap;
+  }
+  #april-current-curves .current-score .current-key {
+    align-self: center;
+    margin-inline: 0;
+  }
 &lt;/style&gt;
 &lt;script type=&quot;module&quot;&gt;
   const root = document.getElementById(&quot;april-current-curves&quot;);
