@@ -6,7 +6,12 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>april-current-curves.html</title>
-<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+<style>
+  :root { color-scheme: light dark; background: light-dark(rgb(255 255 255), rgb(24 24 24)); }
+  html, body { margin: 0; }
+  body { box-sizing: border-box; padding: 1rem clamp(1rem, 1.75vw, 2rem); background: inherit; }
+  iframe { display: block; width: 100%; height: calc(100vh - 2rem); border: 0; }
+</style>
 
 </head>
 <body>
@@ -2291,8 +2296,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   #april-experiment-dashboard .chart-legend .form-check-input { margin: 0; }
   #april-experiment-dashboard .chart-figure { margin: 0; min-inline-size: 0; }
-  #april-experiment-dashboard canvas { display: block; width: 100%; height: 166px; }
-  #april-experiment-dashboard .test-figure canvas { height: clamp(245px, 33vw, 310px); }
+  #april-experiment-dashboard canvas { display: block; width: 100%; height: clamp(166px, 16vw, 320px); }
+  #april-experiment-dashboard .test-figure canvas { height: clamp(245px, 24vw, 480px); }
   #april-experiment-dashboard .chart-readout {
     display: block;
     min-block-size: 1.35em;
@@ -2314,9 +2319,9 @@ html&gt;body{padding:0}&lt;/style&gt;
   #april-experiment-dashboard .training-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: .6rem 1.2rem;
+    gap: .9rem clamp(1.25rem, 2vw, 2.5rem);
   }
-  @media (min-width: 630px) {
+  @media (min-width: 1000px) {
     #april-experiment-dashboard .training-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
