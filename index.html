@@ -2150,6 +2150,10 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;label class=&quot;form-check&quot;&gt;&lt;input class=&quot;form-check-input&quot; type=&quot;checkbox&quot; data-series=&quot;1&quot; checked&gt;&lt;span class=&quot;line-key xgb&quot;&gt;&lt;/span&gt;XGBoost&lt;/label&gt;
           &lt;label class=&quot;form-check&quot;&gt;&lt;input class=&quot;form-check-input&quot; type=&quot;checkbox&quot; data-series=&quot;2&quot; checked&gt;&lt;span class=&quot;line-key msle&quot;&gt;&lt;/span&gt;MSLE-TimeBridge&lt;/label&gt;
         &lt;/div&gt;
+        &lt;div class=&quot;chart-presets&quot; role=&quot;group&quot; aria-label=&quot;一键选择两条对比曲线&quot;&gt;
+          &lt;button type=&quot;button&quot; data-series-preset=&quot;1&quot; aria-pressed=&quot;false&quot;&gt;实测 + XGBoost&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-series-preset=&quot;2&quot; aria-pressed=&quot;false&quot;&gt;实测 + MSLE-TimeBridge&lt;/button&gt;
+        &lt;/div&gt;
       &lt;/div&gt;
       &lt;figure class=&quot;chart-figure test-figure&quot;&gt;
         &lt;canvas data-chart=&quot;test&quot; role=&quot;img&quot;&gt;&lt;/canvas&gt;
@@ -2220,6 +2224,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     padding-block: .1rem .9rem;
   }
   #april-experiment-dashboard .experiment-overview {
+    max-inline-size: 54rem;
     margin-block: 0 1.28rem;
   }
   #april-experiment-dashboard .overview-heading {
@@ -2378,6 +2383,35 @@ html&gt;body{padding:0}&lt;/style&gt;
     font-size: .82rem;
   }
   #april-experiment-dashboard .chart-legend .form-check-input { margin: 0; }
+  #april-experiment-dashboard .chart-presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem;
+    min-block-size: 2rem;
+  }
+  #april-experiment-dashboard .chart-presets button {
+    font: inherit;
+    font-size: .8rem;
+    line-height: 1.25;
+    color: var(--foreground);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: .45rem;
+    padding: .34rem .6rem;
+    cursor: pointer;
+  }
+  #april-experiment-dashboard .chart-presets button:hover {
+    background: color-mix(in srgb, var(--foreground) 7%, transparent);
+  }
+  #april-experiment-dashboard .chart-presets button[aria-pressed=&quot;true&quot;] {
+    border-color: var(--viz-series-1, var(--foreground));
+    background: color-mix(in srgb, var(--viz-series-1, var(--foreground)) 11%, transparent);
+  }
+  #april-experiment-dashboard .chart-presets button:focus-visible {
+    outline: 2px solid var(--viz-series-1, var(--foreground));
+    outline-offset: 2px;
+  }
   #april-experiment-dashboard .chart-figure { margin: 0; min-inline-size: 0; }
   #april-experiment-dashboard canvas { display: block; width: 100%; height: clamp(166px, 16vw, 320px); }
   #april-experiment-dashboard .test-figure canvas { height: clamp(245px, 24vw, 480px); }
@@ -2425,6 +2459,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   const period = root.querySelector(&quot;[data-period]&quot;);
   const scope = root.querySelector(&quot;[data-training-scope]&quot;);
   const switches = Array.from(root.querySelectorAll(&quot;[data-series]&quot;));
+  const presets = Array.from(root.querySelectorAll(&quot;[data-series-preset]&quot;));
   const stationTemplate = root.querySelector(&quot;#april-source-tile&quot;);
   const output = root.querySelector(&quot;[data-status]&quot;);
   const summaries = JSON.parse(root.querySelector(&quot;[data-experiment-summary]&quot;).textContent);
@@ -2766,11 +2801,29 @@ html&gt;body{padding:0}&lt;/style&gt;
     })?.catch(()=&gt;{});
   }
 
+  function inPreset(input, preset) {
+    return input.dataset.series === &quot;0&quot; || input.dataset.series === preset.dataset.seriesPreset;
+  }
+
+  function syncPresets() {
+    for (const preset of presets) {
+      const active = switches.every(input =&gt; input.checked === inPreset(input, preset));
+      preset.setAttribute(&quot;aria-pressed&quot;, String(active));
+    }
+  }
+
+  function updateSeries() {
+    syncPresets();
+    refresh();
+    remember();
+  }
+
   function restore(state) {
     const saved=state?.privateContent;
     if(Number.isInteger(saved?.period) &amp;&amp; periods[saved.period])period.value=String(saved.period);
     if(saved?.trainingScope===&quot;full&quot; || saved?.trainingScope===&quot;aligned&quot;)scope.value=saved.trainingScope;
     if(Array.isArray(saved?.visible))switches.forEach((input,i)=&gt;{input.checked=saved.visible[i]!==false;});
+    syncPresets();
     const index=Number.isInteger(saved?.experiment) &amp;&amp; summaries[saved.experiment] ? saved.experiment : currentCase ?? 2;
     return selectCase(index);
   }
@@ -2781,7 +2834,14 @@ html&gt;body{padding:0}&lt;/style&gt;
       overviewHeading.focus({preventScroll:true});
       overview.scrollIntoView({block:&quot;start&quot;});
     });
-    [period,scope,...switches].forEach(input=&gt;input.addEventListener(&quot;change&quot;,()=&gt;{refresh();remember();}));
+    [period,scope].forEach(input=&gt;input.addEventListener(&quot;change&quot;,()=&gt;{refresh();remember();}));
+    switches.forEach(input=&gt;input.addEventListener(&quot;change&quot;,updateSeries));
+    for (const preset of presets) {
+      preset.addEventListener(&quot;click&quot;,()=&gt;{
+        for (const input of switches) input.checked = inPreset(input, preset);
+        updateSeries();
+      });
+    }
     const testCanvas=root.querySelector(&#x27;[data-chart=&quot;test&quot;]&#x27;);
     testCanvas.addEventListener(&quot;pointermove&quot;,event=&gt;{if(panels[0])inspect(event,panels[0]);});
     testCanvas.addEventListener(&quot;pointerleave&quot;,()=&gt;{root.querySelector(&quot;[data-test-readout]&quot;).textContent=&quot;&quot;;});
