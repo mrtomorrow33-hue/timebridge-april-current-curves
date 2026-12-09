@@ -2150,8 +2150,9 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;label class=&quot;form-check&quot;&gt;&lt;input class=&quot;form-check-input&quot; type=&quot;checkbox&quot; data-series=&quot;2&quot; checked&gt;&lt;span class=&quot;line-key msle&quot;&gt;&lt;/span&gt;MSLE-TimeBridge&lt;/label&gt;
         &lt;/div&gt;
         &lt;div class=&quot;chart-presets&quot; role=&quot;group&quot; aria-label=&quot;一键选择两条对比曲线&quot;&gt;
-          &lt;button type=&quot;button&quot; data-series-preset=&quot;1&quot; aria-pressed=&quot;false&quot;&gt;实测 + XGBoost&lt;/button&gt;
-          &lt;button type=&quot;button&quot; data-series-preset=&quot;2&quot; aria-pressed=&quot;false&quot;&gt;实测 + MSLE-TimeBridge&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-series-preset=&quot;0 1&quot; aria-pressed=&quot;false&quot;&gt;实测 + XGBoost&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-series-preset=&quot;0 2&quot; aria-pressed=&quot;false&quot;&gt;实测 + MSLE-TimeBridge&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-series-preset=&quot;1 2&quot; aria-pressed=&quot;false&quot;&gt;XGBoost + MSLE-TimeBridge&lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;figure class=&quot;chart-figure test-figure&quot;&gt;
@@ -2478,7 +2479,9 @@ html&gt;body{padding:0}&lt;/style&gt;
   const period = root.querySelector(&quot;[data-period]&quot;);
   const scope = root.querySelector(&quot;[data-training-scope]&quot;);
   const switches = Array.from(root.querySelectorAll(&quot;[data-series]&quot;));
-  const presets = Array.from(root.querySelectorAll(&quot;[data-series-preset]&quot;));
+  const presets = Array.from(root.querySelectorAll(&quot;[data-series-preset]&quot;), button =&gt; ({
+    button, series: button.dataset.seriesPreset.split(&quot; &quot;)
+  }));
   const stationTemplate = root.querySelector(&quot;#april-source-tile&quot;);
   const output = root.querySelector(&quot;[data-status]&quot;);
   const summaries = JSON.parse(root.querySelector(&quot;[data-experiment-summary]&quot;).textContent);
@@ -2823,14 +2826,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     })?.catch(()=&gt;{});
   }
 
-  function inPreset(input, preset) {
-    return input.dataset.series === &quot;0&quot; || input.dataset.series === preset.dataset.seriesPreset;
-  }
-
   function syncPresets() {
-    for (const preset of presets) {
-      const active = switches.every(input =&gt; input.checked === inPreset(input, preset));
-      preset.setAttribute(&quot;aria-pressed&quot;, String(active));
+    for (const {button, series} of presets) {
+      const active = switches.every(input =&gt; input.checked === series.includes(input.dataset.series));
+      button.setAttribute(&quot;aria-pressed&quot;, String(active));
     }
   }
 
@@ -2858,9 +2857,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     });
     [period,scope].forEach(input=&gt;input.addEventListener(&quot;change&quot;,()=&gt;{refresh();remember();}));
     switches.forEach(input=&gt;input.addEventListener(&quot;change&quot;,updateSeries));
-    for (const preset of presets) {
-      preset.addEventListener(&quot;click&quot;,()=&gt;{
-        for (const input of switches) input.checked = inPreset(input, preset);
+    for (const {button, series} of presets) {
+      button.addEventListener(&quot;click&quot;,()=&gt;{
+        for (const input of switches) input.checked = series.includes(input.dataset.series);
         updateSeries();
       });
     }
